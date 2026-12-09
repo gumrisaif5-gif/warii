@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080b1a">
+<title>مزاد المحاربين</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Reem+Kufi:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/match.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<main id="app">
+
+  <section id="menu" class="screen on">
+    <div class="hero"><canvas class="hc h1" width="192" height="240"></canvas><canvas class="hc h2" width="192" height="240"></canvas><canvas class="hc h3" width="192" height="240"></canvas></div>
+    <h1 class="logo">مزاد المحاربين</h1>
+    <p class="tag">اشترِ الأقوى قبل أن يسبقك خصمك</p>
+    <div class="menubtns">
+      <button class="btn primary" data-act="bot">ضد الكمبيوتر</button>
+      <button class="btn" data-act="2p">لاعبان على جهاز واحد</button>
+      <div class="row3">
+        <button class="btn ghost" data-go="codex">الموسوعة</button>
+        <button class="btn ghost" data-go="help">كيف تلعب</button>
+        <button class="btn ghost" data-go="settings">الإعدادات</button>
+      </div>
+    </div>
+    <p class="stats" id="stats"></p>
+  </section>
+
+  <section id="codex" class="screen">
+    <header class="bar"><button class="back" data-go="menu">→ رجوع</button><h2>موسوعة المحاربين</h2></header>
+    <p class="note">ادرس قوى المحاربين هنا قبل المزاد. القوة تبقى مخفية أثناء اللعب.</p>
+    <div class="chips" id="codexFilter"></div>
+    <div class="grid" id="codexGrid"></div>
+  </section>
+
+  <section id="settings" class="screen">
+    <header class="bar"><button class="back" data-go="menu">→ رجوع</button><h2>الإعدادات</h2></header>
+    <div class="group"><label>عدد الجولات</label><div class="chips" id="setRounds"></div></div>
+    <div class="group"><label>مستوى الكمبيوتر</label><div class="chips" id="setLevel"></div></div>
+    <div class="group"><label>اسم اللاعب 1</label><input id="name0" maxlength="14" autocomplete="off"></div>
+    <div class="group"><label>اسم اللاعب 2</label><input id="name1" maxlength="14" autocomplete="off"></div>
+    <div class="group sw"><label for="setHint">إظهار فئة المحارب كتلميح</label><input type="checkbox" id="setHint"></div>
+    <div class="group sw"><label for="setSfx">المؤثرات الصوتية</label><input type="checkbox" id="setSfx"></div>
+    <div class="group sw"><label for="setMusic">الموسيقى</label><input type="checkbox" id="setMusic"></div>
+  </section>
+
+  <section id="help" class="screen">
+    <header class="bar"><button class="back" data-go="menu">→ رجوع</button><h2>كيف تلعب</h2></header>
+    <ol class="rules">
+      <li><b>رأس المال:</b> يبدأ كل لاعب بـ 20$.</li>
+      <li><b>الشخصية:</b> تظهر في كل جولة شخصية عشوائية واحدة، وقوتها مخفية.</li>
+      <li><b>المزايدة:</b> يتناوبان على رفع السعر بزيادة +1$ أو +2$ أو +5$. عندما ينسحب أحدهما تذهب الشخصية لصاحب أعلى عرض ويدفع المبلغ.</li>
+      <li><b>التخطي:</b> إذا لم يزايد أحد وضغط اللاعبان تخطي، تحترق الشخصية وتضيع.</li>
+      <li><b>لا إهداء:</b> الشخصية إما تُشترى أو تحترق.</li>
+      <li><b>النهاية:</b> بعد آخر جولة تُجمع قوى شخصيات كل لاعب ويفوز صاحب المجموع الأكبر. عند التعادل يفوز من بقي معه مال أكثر.</li>
+    </ol>
+    <p class="note">نصيحة: حين يعجز خصمك عن مجاراة سعرك يضطر للانسحاب. راقب رصيده.</p>
+  </section>
+
+  <section id="match" class="screen">
+    <div class="side top" id="side1"></div>
+    <div class="arena">
+      <div class="topbar"><button class="mini" id="quit" aria-label="خروج">✕</button><div id="rnd"></div><div class="dots" id="dots"></div></div>
+      <div class="stage">
+        <div class="card" id="card">
+          <canvas id="cardArt" width="480" height="600"></canvas>
+          <div class="cinfo"><div class="cname" id="cname"></div><div class="ctitle" id="ctitle"></div></div>
+          <div class="cpow"><span>القوة</span><b>؟؟؟</b></div>
+          <div class="tier" id="tier"></div>
+        </div>
+        <div class="price" id="price"><small>العرض الحالي</small><b id="pbid">$0</b><em id="pwho">لا عروض</em></div>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+    <div class="side bottom" id="side0"></div>
+  </section>
+
+  <section id="result" class="screen">
+    <h2 id="rtitle">لحظة الحقيقة</h2>
+    <div class="tug"><div class="tbar"><i id="t0"></i><i id="t1"></i></div><div class="tnum"><b id="s0">0</b><b id="s1">0</b></div></div>
+    <div class="cols"><div class="col" id="col0"></div><div class="col" id="col1"></div></div>
+    <div class="burned" id="burned"></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="rbtns"><button class="btn primary" id="again">العب مجدداً</button><button class="btn ghost" id="toMenu">القائمة</button></div>
+  </section>
+
+  <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+</main>
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+<script src="js/roster.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/art.js"></script>
+<script src="js/art-kinds1.js"></script>
+<script src="js/art-kinds2.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/ui-core.js"></script>
+<script src="js/ui-match.js"></script>
+</body>
+</html>
